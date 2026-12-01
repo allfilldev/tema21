@@ -82,13 +82,17 @@ Ganti `N` dengan nomor tema dan `30NN` dengan port kosong.
 
 1. Isi `url` di `src/content/site.ts` dengan `https://temaN.allfilldev.com`.
 2. Cek port kosong: `ss -ltnp | grep ':30NN'`.
-3. Upload project ke `/www/wwwroot/temaN.allfilldev.com`, lalu:
+3. Push repo ini ke remote Anda, lalu di VPS:
    ```bash
+   cd /www/wwwroot/temaN.allfilldev.com
+   git clone <url-repo> .        # pertama kali (folder harus kosong)
+   # update berikutnya: git pull
    pnpm install --frozen-lockfile && pnpm build
    pm2 start node_modules/next/dist/bin/next --name temaN-allfilldev -- start -p 30NN -H 127.0.0.1
    pm2 save
    curl -I http://127.0.0.1:30NN   # harus 200
    ```
+   Update berikutnya cukup `git pull && pnpm install --frozen-lockfile && pnpm build && pm2 restart temaN-allfilldev`.
 4. Backup `/www/server/panel/vhost/nginx/temaN.allfilldev.com.conf`, lalu tambahkan setelah baris include extension (salin dari conf tema7):
    ```nginx
    location / {
