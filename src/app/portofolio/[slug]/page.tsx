@@ -71,7 +71,7 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
           </div>
           <div className="flex flex-col gap-3">
             <h2 className="m-0 text-[26px] leading-[1.2] font-semibold tracking-[-0.02em] md:text-[28px]">Yang kami kerjakan</h2>
-            <ul className="m-0 flex flex-col gap-2.5 pl-5 text-[17px] leading-[1.6] text-muted">
+            <ul className="m-0 flex list-disc flex-col gap-2.5 pl-5 text-[17px] leading-[1.6] text-muted marker:text-subtle">
               {s.work.map((w) => (
                 <li key={w}>{w}</li>
               ))}

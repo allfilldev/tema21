@@ -99,7 +99,7 @@ export default function RaceManagementPage() {
               <li key={s.title} className="flex flex-col gap-3.5 rounded-[var(--radius-card)] bg-white p-7">
                 <ScopeIconBox icon={s.icon} size={44} />
                 <h3 className="m-0 text-xl font-semibold">{s.title}</h3>
-                <ul className="m-0 flex flex-col gap-2 pl-[18px] text-[15px] leading-[1.5] text-muted">
+                <ul className="m-0 flex list-disc flex-col gap-2 pl-[18px] text-[15px] leading-[1.5] text-muted marker:text-subtle">
                   {s.points.map((point) => (
                     <li key={point}>{point}</li>
                   ))}
@@ -129,7 +129,7 @@ export default function RaceManagementPage() {
               className={cn(
                 'grid grid-cols-[72px_minmax(0,1fr)] gap-4 border-t py-[22px] sm:grid-cols-[88px_minmax(0,1fr)] sm:gap-5',
                 i === 0 ? 'border-ink' : 'border-line',
-                m.highlight && '-mx-4 rounded-xl bg-surface px-4',
+                m.highlight && "-mx-3 rounded-xl bg-surface px-3 sm:-mx-4 sm:px-4",
               )}
             >
               <span className="text-lg font-semibold tracking-[-0.02em]">{m.when}</span>
