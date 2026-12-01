@@ -1,0 +1,181 @@
+@import 'tailwindcss';
+
+/* Token Grafit: tanpa warna aksen, kontras dari hitam, putih, dan foto. */
+@theme {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #15171a;
+  --color-muted: #5a5f69;
+  /* PRD: #8A8E96 (3,28:1, gagal AA). Digelapkan supaya nomor baris lolos 4,5:1. */
+  --color-subtle: #6b7079;
+  --color-line: #e5e7eb;
+  --color-line-strong: #dadde2;
+  --color-surface: #f4f5f7;
+  --color-tint: #eef0f3;
+  --color-hero: #0f1012;
+  --color-media: #dfe1e5;
+  --color-logo: #15171a;
+  --color-logo-light: #ffffff;
+  --radius-card: 20px;
+  --radius-panel: 28px;
+}
+
+:root {
+  --overlay: rgb(12 13 15 / 0.62);
+  --header-h: 72px;
+}
+@media (width >= 48rem) {
+  :root {
+    --header-h: 84px;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--header-h);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    margin: 0;
+    background: #ffffff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .on-dark :focus-visible {
+    outline-color: #ffffff;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 20px;
+  box-sizing: border-box;
+  @media (width >= 48rem) {
+    padding-inline: 40px;
+  }
+}
+
+@utility section-y {
+  padding-block: 72px;
+  @media (width >= 48rem) {
+    padding-block: 104px;
+  }
+}
+
+@utility h2-section {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  @media (width >= 48rem) {
+    font-size: 44px;
+  }
+}
+
+@utility logo-mask {
+  display: block;
+  background-color: currentColor;
+  -webkit-mask: url('/brand/allfilldev-logo.png') center / contain no-repeat;
+  mask: url('/brand/allfilldev-logo.png') center / contain no-repeat;
+}
+
+/* Header: transparan di atas hero, gelap setelah scroll 80 px. */
+.site-header {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+.site-header[data-scrolled='true'],
+.site-header[data-open='true'] {
+  background: var(--color-hero);
+  border-bottom-color: rgb(255 255 255 / 0.08);
+}
+
+/* Galeri berjalan: daftar digandakan lalu digeser -50%. */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 60s linear infinite;
+}
+.marquee-track[data-reverse='true'] {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  .marquee-track [data-dup] {
+    display: none;
+  }
+}
+
+/* ShowcaseCTA: cincin denyut di ikon WhatsApp. */
+@keyframes wa-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  80%,
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+.wa-ring {
+  animation: wa-ring 2.4s ease-out infinite;
+}
+
+/* FAQ <details>: marker bawaan disembunyikan, ikon +/− lewat [open]. */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details .faq-minus {
+  display: none;
+}
+details[open] .faq-minus {
+  display: inline;
+}
+details[open] .faq-plus {
+  display: none;
+}
