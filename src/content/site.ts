@@ -27,7 +27,7 @@ export const site = {
     name: 'All Fill Dev',
     url: 'https://allfilldev.com',
     whatsapp: '62895326422692',
-    message: 'Halo All Fill Dev, saya melihat tema Sorai dan ingin dibuatkan website serupa.',
+    message: 'Halo All Fill Dev, saya sudah melihat katalog tema dan ingin konsultasi memilih tema yang cocok untuk usaha saya.',
   },
 } as const
 
