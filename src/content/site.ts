@@ -1,11 +1,10 @@
 /**
  * Identitas, kontak, dan teks umum beranda. Ganti blok ini untuk rebrand.
- * TODO sebelum deploy: isi nomor tema (temaN), lihat README bagian Deploy.
  */
 export const site = {
   name: 'Sorai',
   tagline: 'Event & MICE Organizer',
-  url: 'https://temaN.allfilldev.com',
+  url: 'https://tema20.allfilldev.com',
   title: 'Sorai · Event Organizer & MICE di Semarang (Tema Demo)',
   description:
     'Sorai adalah tema demo event organizer dan MICE dari Semarang untuk rapat, konferensi, gathering, konser, dan lomba lari.',
