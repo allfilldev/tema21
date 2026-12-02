@@ -7,13 +7,14 @@ export function Services() {
   return (
     <section id="layanan" aria-labelledby="layanan-title" className="wrap section-y flex flex-col gap-10">
       <SectionHeading
+        reveal
         id="layanan-title"
         label={servicesIntro.label}
         title={servicesIntro.title}
         titleClassName="max-w-[620px]"
         aside={<p className="m-0 max-w-[400px] text-base leading-[1.6] text-muted">{servicesIntro.lead}</p>}
       />
-      <ol className="m-0 list-none border-t border-ink p-0">
+      <ol data-reveal-stagger className="m-0 list-none border-t border-ink p-0">
         {services.map((s, i) => {
           const row = (
             <>
@@ -31,7 +32,7 @@ export function Services() {
             </>
           )
           const cls =
-            'grid grid-cols-[36px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-b border-line px-0 py-6 text-ink no-underline transition-colors hover:bg-surface md:grid-cols-[56px_minmax(0,1fr)_minmax(0,1.2fr)_32px] md:gap-6 md:px-3 md:py-[26px]'
+            'group grid grid-cols-[36px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-b border-line px-0 py-6 text-ink no-underline transition-colors hover:bg-surface md:grid-cols-[56px_minmax(0,1fr)_minmax(0,1.2fr)_32px] md:gap-6 md:px-3 md:py-[26px]'
           return (
             <li key={s.name}>
               {s.href ? (

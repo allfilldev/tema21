@@ -37,7 +37,7 @@ export function ArrowIcon({ className = '', size = 18 }: { className?: string; s
       stroke="currentColor"
       strokeWidth="2"
       aria-hidden="true"
-      className={className}
+      className={cn('transition-transform duration-500 ease-premium group-hover:translate-x-1', className)}
     >
       <path d="M5 12h14M13 6l6 6-6 6" />
     </svg>

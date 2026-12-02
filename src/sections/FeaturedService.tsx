@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import { CountUp } from '@/components/CountUp'
 import { ScopeIconBox } from '@/components/icons'
 import { featured } from '@/content/services'
 
@@ -7,8 +8,8 @@ export function FeaturedService() {
   return (
     <section aria-labelledby="unggulan-title" className="bg-surface">
       <div className="wrap section-y">
-        <div className="grid overflow-hidden rounded-[24px] bg-white md:rounded-[var(--radius-panel)] lg:grid-cols-2">
-          <div className="relative min-h-[380px] bg-media sm:min-h-[460px]">
+        <div data-reveal className="grid overflow-hidden rounded-[24px] bg-white md:rounded-[var(--radius-panel)] lg:grid-cols-2">
+          <div data-reveal="image" className="relative min-h-[380px] overflow-hidden bg-media sm:min-h-[460px]">
             <Image
               src={featured.image}
               alt={featured.alt}
@@ -17,7 +18,9 @@ export function FeaturedService() {
               className="object-cover"
             />
             <div className="absolute bottom-5 left-5 flex items-center gap-4 rounded-2xl bg-white px-5 py-4">
-              <span className="text-[32px] font-semibold tracking-[-0.03em]">{featured.stat.value}</span>
+              <span className="text-[32px] font-semibold tracking-[-0.03em]">
+                <CountUp value={featured.stat.value} delay={300} />
+              </span>
               <span className="flex flex-col text-[13px] leading-[1.4] text-muted">
                 <span className="font-semibold text-ink">{featured.stat.unit}</span>
                 {featured.stat.caption}
@@ -30,7 +33,7 @@ export function FeaturedService() {
               {featured.title}
             </h2>
             <p className="m-0 text-base leading-[1.6] text-muted">{featured.lead}</p>
-            <ul className="m-0 mt-3 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2">
+            <ul data-reveal-stagger className="m-0 mt-3 grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2">
               {featured.scopes.map((s) => (
                 <li key={s.title} className="flex flex-col gap-2.5">
                   <ScopeIconBox icon={s.icon} />

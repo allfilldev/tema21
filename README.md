@@ -7,7 +7,8 @@ Tema showcase company profile untuk event organizer dan MICE, bagian dari portof
 - Next.js 15.5 (App Router), React 19, TypeScript 5.9
 - Tailwind CSS 4, token Grafit di blok `@theme` di `src/app/globals.css`
 - Font Geist 400, 500, 600 self-host di `src/fonts` (lisensi OFL)
-- Situs statis tanpa backend. Client Component hanya: `HeaderShell`, `NavLinks`, `MobileNav`, `HeroVideo`, `PortfolioFilter`, `BriefForm`, `ShowcaseCTA`
+- Situs statis tanpa backend. Client Component hanya: `HeaderShell`, `NavLinks`, `MobileNav`, `HeroVideo`, `PortfolioFilter`, `BriefForm`, `ShowcaseCTA`, `RevealObserver`, `CountUp`
+- Animasi hanya di beranda, tanpa library: CSS di `globals.css` dan satu IntersectionObserver (`RevealObserver`). Rincian di `docs/PRD.md` bagian Sistem gerak
 - pnpm (lockfile dibuat dengan pnpm 12, aman dipakai dengan pnpm 10 ke atas)
 
 ## Jalankan
@@ -40,7 +41,7 @@ Semua teks ada di `src/content`, section hanya membaca data.
 
 | File | Isi |
 | --- | --- |
-| `site.ts` | Nama, `url`, title, kontak, menu, hero dan 4 angka, cara kerja, testimoni, pesan ShowcaseCTA |
+| `site.ts` | Nama, `url`, title, kontak, menu, hero dan 4 angka, 6 logo klien mock (nama fiktif), cara kerja, testimoni, pesan ShowcaseCTA |
 | `services.ts` | 6 layanan dan panel Race Management (6 cakupan, tombol) |
 | `portfolio.ts` | Kategori filter dan 12 acara beserta studi kasusnya (`home: true` = tampil di beranda) |
 | `race.ts` | Halaman Race Management: format lomba, cakupan, timeline, FAQ |

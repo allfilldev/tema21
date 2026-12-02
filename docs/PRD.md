@@ -71,7 +71,7 @@ sorai/
 │  │  ├─ page.tsx         urutan section beranda
 │  │  ├─ not-found.tsx
 │  │  ├─ sitemap.ts, robots.ts, opengraph-image (pakai hero-loop.webp)
-│  │  └─ globals.css      Tailwind 4, token @theme, keyframes marquee dan wa-ring
+│  │  └─ globals.css      Tailwind 4, token @theme, keyframes marquee dan wa-ring, sistem gerak (reveal, hero, menu, FAQ)
 │  ├─ components/         Logo, Button, Container, SectionHeading, Header, MobileNav, Footer, ShowcaseCTA
 │  ├─ sections/           Hero, ClientStrip, Services, FeaturedService, Portfolio, Process,
 │  │                       Rental, Testimonial, Gallery, BriefForm, Faq
@@ -90,6 +90,8 @@ sorai/
 | `PortfolioFilter` | Client | State kategori aktif |
 | `BriefForm` | Client | State form, validasi ringan, lalu membuka WhatsApp |
 | `ShowcaseCTA` | Client | Disalin dari tema bingkis-hampers |
+| `RevealObserver` | Client | Satu IntersectionObserver untuk semua elemen `data-reveal`, dipasang di layout |
+| `CountUp` | Client | Angka statistik menghitung naik sekali saat terlihat |
 | Section lain, termasuk Galeri dan FAQ | Server | Galeri berjalan dengan CSS, FAQ memakai `<details>` |
 
 Setiap file di `src/content` mengekspor array bertipe (misalnya `PortfolioItem` dengan `title`, `category`, `city`, `meta`, `image`, `alt`). Section hanya membaca data, jadi mengganti isi cukup di satu file.
@@ -199,6 +201,21 @@ Dikirim dari tema demo Sorai (temaN.allfilldev.com)
 
 **Filter portofolio (`PortfolioFilter`)**: chip berupa `<button aria-pressed>`, state kategori di `useState`, kartu disaring tanpa reload. Semua kategori punya minimal satu acara, jadi tidak perlu tampilan kosong.
 
+**Sistem gerak**: hanya di beranda (landing page), ditambah drawer menu mobile di header yang tampil di semua halaman. Halaman dalam (Tentang, Portofolio, Studi kasus, Race Management, 404) sengaja statis. Komponen bersama memakai prop opt-in: `SectionHeading reveal`, `FaqList animated`, `PortfolioFilter animated`. Karakter halus dan premium, satu kurva `--ease-premium` (`cubic-bezier(0.16, 1, 0.3, 1)`), tanpa library animasi.
+
+| Gerak | Cara | Dipakai di |
+| --- | --- | --- |
+| Masuk halaman | Kelas `hero-in` (anak naik bergantian, CSS murni), `hero-in-late` (bar angka), `hero-zoom` (poster menyusut dari skala 1,1, tanpa opacity supaya LCP aman) | Hero beranda |
+| Parallax hero beranda | `hero-parallax` dan `hero-drift` dengan scroll-driven animation di dalam `@supports`. Browser tanpa dukungan: hero diam | Beranda |
+| Muncul saat scroll | Atribut `data-reveal` (varian `fade`, `scale`, `image`) dan `data-reveal-stagger` (anak muncul bergantian, maksimal 8 jeda). `RevealObserver` memberi `data-revealed` | Judul section, logo klien, daftar layanan, kartu, form brief |
+| Garis langkah | Kelas `draw-line`: garis grafit tergambar dari kiri | Cara kerja |
+| Angka | `CountUp`: HTML server tetap berisi nilai akhir, salinan `sr-only` untuk pembaca layar, nilai bukan angka murni ("H+1") tidak dianimasikan | Bar angka hero, Layanan unggulan |
+| Menu mobile | Drawer memudar turun, item bergantian, ikon tiga garis menjadi X. Saat tertutup drawer `inert` | Header |
+| FAQ | Ikon + berputar jadi −, jawaban membuka dengan `::details-content` dan `interpolate-size` (Chrome 131+, lainnya langsung terbuka) | Beranda |
+| Hover | Panah tombol bergeser, foto rental membesar 1,04, logo klien menjadi grafit | Beranda |
+
+Pengaman: skrip inline di `<head>` memasang `data-motion="on"` sebelum paint. CSS hanya menyembunyikan elemen reveal kalau tanda itu ada dan `prefers-reduced-motion` tidak aktif. Kalau `RevealObserver` tidak jalan dalam 3,5 detik, tanda dicabut sehingga konten tetap tampil.
+
 **Galeri berjalan (`Gallery`)**: tiap baris berisi daftar foto yang digandakan (salinan kedua `aria-hidden`) lalu digeser dengan keyframes `translateX(-50%)` selama sekitar 60 detik. Baris kedua berjalan berlawanan arah. Berhenti saat hover (`animation-play-state: paused`). Saat `prefers-reduced-motion`, animasi mati dan baris bisa digeser manual (`overflow-x: auto`).
 
 **Video hero (`HeroVideo`)**: `<video autoPlay muted loop playsInline preload="metadata">` dengan poster `hero-loop.webp`. Kalau `prefers-reduced-motion` aktif, yang dirender hanya poster lewat `next/image` dengan `priority`. Tidak ada tombol jeda, sesuai keputusan desain.
@@ -242,11 +259,11 @@ Target utama adalah Lighthouse mobile minimal 90 di keempat kategori, dengan hal
 | Structured data | Tidak memakai schema LocalBusiness karena brand-nya fiktif |
 | LCP | Di bawah 2,5 detik di mobile: poster hero `priority`, video `preload="metadata"`, font self-host dengan `display: swap` |
 | CLS | Di bawah 0,1: semua foto di wadah berasio tetap, tinggi hero minimal ditetapkan |
-| JavaScript | Hanya 5 Client Component di bagian Arsitektur, tanpa library animasi |
+| JavaScript | Hanya Client Component di bagian Arsitektur, tanpa library animasi (gerak lewat CSS dan satu IntersectionObserver) |
 | Kontras | Semua pasangan teks minimal 4,5:1 (teks besar 3:1) |
 | Keyboard | Menu, filter, form, dan FAQ bisa dipakai dengan keyboard. Fokus terlihat dengan ring 2px (grafit di area terang, putih di area gelap) |
 | Form | Setiap input punya `<label>`, pesan error teks di bawah kolom wajib |
-| Gerak | `prefers-reduced-motion` mematikan video (diganti poster) dan marquee galeri |
+| Gerak | `prefers-reduced-motion` mematikan video (diganti poster), marquee galeri, reveal, parallax, dan hitung angka |
 | Struktur | Satu H1 di hero, H2 per section, area sentuh minimal 44px |
 
 ## Tahapan kerja dan kriteria selesai

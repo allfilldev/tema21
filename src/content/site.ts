@@ -61,8 +61,27 @@ export const hero = {
   ],
 }
 
-export const clients = {
+/**
+ * Logo mock: nama fiktif, bukan merek nyata (brand Sorai juga fiktif).
+ * `variant` mengatur gaya wordmark supaya tiap logo terlihat seperti merek yang berbeda.
+ */
+export interface ClientLogo {
+  name: string
+  /** Teks pendamping: di atas nama (stack) atau di belakang nama (split). */
+  sub?: string
+  variant: 'stack' | 'caps' | 'lower' | 'split'
+}
+
+export const clients: { label: string; logos: ClientLogo[] } = {
   label: 'Dipercaya instansi, BUMN, bank, dan korporasi',
+  logos: [
+    { name: 'Seroja', sub: 'Bank', variant: 'stack' },
+    { name: 'Taruma', variant: 'caps' },
+    { name: 'Arunika', sub: 'Pemkot', variant: 'stack' },
+    { name: 'nawasena', variant: 'lower' },
+    { name: 'Sabda', sub: 'telekom', variant: 'split' },
+    { name: 'Lintang', sub: 'Group', variant: 'split' },
+  ],
 }
 
 export interface ProcessStep {

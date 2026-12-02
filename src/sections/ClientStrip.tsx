@@ -1,25 +1,62 @@
-import { clients } from '@/content/site'
+import { clients, type ClientLogo } from '@/content/site'
 
-/** Enam logo abstrak buatan sendiri: bentuk geometris + garis pengganti nama, tanpa merek nyata. */
-const marks = [
-  <g key="a"><circle cx="16" cy="16" r="9" /><rect x="34" y="10" width="46" height="5" rx="2.5" /><rect x="34" y="19" width="30" height="4" rx="2" /></g>,
-  <g key="b"><path d="M16 6l10 18H6z" /><rect x="34" y="11" width="40" height="5" rx="2.5" /><rect x="34" y="20" width="24" height="4" rx="2" /></g>,
-  <g key="c"><path d="M16 6l9 5v10l-9 5-9-5V11z" /><rect x="34" y="13" width="50" height="6" rx="3" /></g>,
-  <g key="d"><rect x="7" y="7" width="18" height="18" rx="4" /><rect x="34" y="10" width="36" height="5" rx="2.5" /><rect x="34" y="19" width="44" height="4" rx="2" /></g>,
-  <g key="e"><path d="M5 20c4-8 7-8 11 0s7 8 11 0" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" /><rect x="34" y="13" width="42" height="6" rx="3" /></g>,
-  <g key="f"><path d="M16 5l11 11-11 11L5 16z" /><rect x="34" y="10" width="28" height="5" rx="2.5" /><rect x="34" y="19" width="40" height="4" rx="2" /></g>,
+/** Ikon geometris buatan sendiri (viewBox 32), satu per logo sesuai urutan di `clients.logos`. */
+const icons = [
+  <g key="a" fill="none" stroke="currentColor" strokeWidth="3.5">
+    <circle cx="16" cy="16" r="11" />
+    <circle cx="16" cy="16" r="4" fill="currentColor" stroke="none" />
+  </g>,
+  <path key="b" d="M16 4l13 23H3z" />,
+  <path key="c" d="M16 3l11 6.5v13L16 29 5 22.5v-13z" />,
+  <g key="d">
+    <rect x="4" y="4" width="11" height="11" rx="3" />
+    <rect x="17" y="17" width="11" height="11" rx="3" />
+    <rect x="17" y="4" width="11" height="11" rx="5.5" opacity="0.45" />
+  </g>,
+  <path key="e" d="M3 20c4-9 8-9 13 0s9 9 13 0" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />,
+  <path key="f" d="M16 3l13 13-13 13L3 16z" />,
 ]
 
+function Wordmark({ logo }: { logo: ClientLogo }) {
+  switch (logo.variant) {
+    case 'stack':
+      return (
+        <span className="flex flex-col leading-none">
+          <span className="text-[9px] font-semibold tracking-[0.18em] uppercase">{logo.sub}</span>
+          <span className="mt-0.5 text-[15px] font-semibold tracking-[-0.02em]">{logo.name}</span>
+        </span>
+      )
+    case 'caps':
+      return <span className="text-[13px] font-semibold tracking-[0.22em] uppercase">{logo.name}</span>
+    case 'lower':
+      return <span className="text-base font-semibold tracking-[-0.05em] lowercase">{logo.name}</span>
+    case 'split':
+      return (
+        <span className="text-[15px] tracking-[-0.02em]">
+          <span className="font-semibold">{logo.name}</span>
+          <span className="font-normal">{logo.sub}</span>
+        </span>
+      )
+  }
+}
+
+/** Enam logo mock: ikon geometris + wordmark nama fiktif, tanpa merek nyata. */
 export function ClientStrip() {
   return (
     <section aria-label="Klien" className="wrap flex flex-wrap items-center gap-8 border-b border-line py-12">
-      <p className="m-0 max-w-[220px] flex-[0_0_220px] text-sm leading-[1.5] font-medium text-muted">{clients.label}</p>
-      <ul aria-hidden="true" className="m-0 grid flex-[1_1_600px] list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 lg:grid-cols-6">
-        {marks.map((mark, i) => (
-          <li key={i} className="flex h-14 items-center justify-center rounded-xl bg-surface text-[#A3A7AE]">
-            <svg width="92" height="32" viewBox="0 0 92 32" fill="currentColor">
-              {mark}
+      <p data-reveal className="m-0 max-w-[220px] flex-[0_0_220px] text-sm leading-[1.5] font-medium text-muted">
+        {clients.label}
+      </p>
+      <ul aria-hidden="true" data-reveal-stagger className="m-0 grid flex-[1_1_600px] list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 lg:grid-cols-6">
+        {clients.logos.map((logo, i) => (
+          <li
+            key={logo.name}
+            className="flex h-14 items-center justify-center gap-2 rounded-xl bg-surface px-3 text-[#8A8E96] hover:text-ink"
+          >
+            <svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" className="flex-none">
+              {icons[i % icons.length]}
             </svg>
+            <Wordmark logo={logo} />
           </li>
         ))}
       </ul>

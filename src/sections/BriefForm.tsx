@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react'
 import { briefIntro, budgets, eventSlugs, eventTypes } from '@/content/brief'
 import { site } from '@/content/site'
 import { buildBriefMessage, waLink, type BriefData } from '@/lib/whatsapp'
@@ -75,7 +75,7 @@ export function BriefForm() {
   return (
     <section id="kontak" aria-labelledby="kontak-title" className="bg-surface">
       <div className="wrap section-y grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
-        <div className="flex flex-col gap-[22px]">
+        <div data-reveal className="flex flex-col gap-[22px]">
           <span className="text-sm font-semibold text-ink">{briefIntro.label}</span>
           <h2 id="kontak-title" className="m-0 text-[34px] leading-[1.08] font-semibold tracking-[-0.03em] md:text-[48px]">
             {briefIntro.title}
@@ -96,7 +96,12 @@ export function BriefForm() {
           </ul>
         </div>
 
-        <form noValidate onSubmit={onSubmit} className="grid gap-4 rounded-[24px] bg-white p-5 sm:grid-cols-2 sm:p-8">
+        <form
+          noValidate
+          onSubmit={onSubmit}
+          data-reveal
+          style={{ '--reveal-delay': '120ms' } as CSSProperties}
+          className="grid gap-4 rounded-[24px] bg-white p-5 sm:grid-cols-2 sm:p-8">
           <div className="flex flex-col gap-2">
             <Label htmlFor="eventType">Jenis acara</Label>
             <select

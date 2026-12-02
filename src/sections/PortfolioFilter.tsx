@@ -15,17 +15,19 @@ interface PortfolioFilterProps {
   showCount?: boolean
   /** Level heading judul kartu. */
   cardHeading?: 'h2' | 'h3'
+  /** Gerak muncul saat scroll dan saat ganti kategori (hanya di beranda). */
+  animated?: boolean
 }
 
 /** Chip filter + grid kartu. Kategori aktif di state, kartu disaring tanpa reload. */
-export function PortfolioFilter({ items, heading, showCount, cardHeading = 'h3' }: PortfolioFilterProps) {
+export function PortfolioFilter({ items, heading, showCount, cardHeading = 'h3', animated }: PortfolioFilterProps) {
   const [active, setActive] = useState<Filter>('Semua')
   const shown = active === 'Semua' ? items : items.filter((item) => item.category === active)
   const available = categories.filter((cat) => cat === 'Semua' || items.some((item) => item.category === cat))
 
   return (
     <>
-      <div className="flex flex-wrap items-end justify-between gap-6">
+      <div data-reveal={animated || undefined} className="flex flex-wrap items-end justify-between gap-6">
         {heading}
         <div role="group" aria-label="Filter kategori" className="flex flex-wrap gap-2">
           {available.map((cat) => {
@@ -52,7 +54,8 @@ export function PortfolioFilter({ items, heading, showCount, cardHeading = 'h3' 
           </p>
         )}
       </div>
-      <ul className="m-0 grid list-none gap-x-6 gap-y-10 p-0 sm:grid-cols-2 lg:grid-cols-3">
+      {/* key={active}: grid dipasang ulang tiap ganti kategori, jadi kartunya muncul bergantian lagi. */}
+      <ul key={animated ? active : undefined} data-reveal-stagger={animated || undefined} className="m-0 grid list-none gap-x-6 gap-y-10 p-0 sm:grid-cols-2 lg:grid-cols-3">
         {shown.map((item) => (
           <li key={item.slug}>
             <PortfolioCard item={item} as={cardHeading} />

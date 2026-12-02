@@ -46,7 +46,7 @@ export function HeroVideo({ video, poster, alt }: HeroVideoProps) {
   }, [])
 
   return (
-    <div aria-hidden="true" className="absolute inset-0">
+    <div aria-hidden="true" className="hero-zoom absolute inset-0">
       <Image src={poster} alt={alt} fill priority sizes="100vw" className="object-cover" />
       {playVideo && (
         <video

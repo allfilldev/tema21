@@ -10,6 +10,7 @@ export function Rental() {
     <section id="rental" aria-labelledby="rental-title" className="bg-surface">
       <div className="wrap section-y flex flex-col gap-10">
         <SectionHeading
+          reveal
           id="rental-title"
           label={rentalIntro.label}
           title={rentalIntro.title}
@@ -20,7 +21,7 @@ export function Rental() {
             </Button>
           }
         />
-        <ul className="m-0 grid list-none auto-rows-[188px] grid-flow-row-dense grid-cols-2 gap-3 p-0 sm:auto-rows-[200px] sm:gap-4 lg:auto-rows-[210px] lg:grid-cols-4">
+        <ul data-reveal-stagger className="m-0 grid list-none auto-rows-[188px] grid-flow-row-dense grid-cols-2 gap-3 p-0 sm:auto-rows-[200px] sm:gap-4 lg:auto-rows-[210px] lg:grid-cols-4">
           {rental.map((tile) =>
             tile.kind === 'note' ? (
               <li
@@ -35,12 +36,18 @@ export function Rental() {
                 key={tile.label}
                 className={cn(
                   tile.span,
-                  'relative flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-media',
+                  'group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] bg-media',
                   tile.size === 'lg' ? 'p-4 sm:p-6' : 'p-3 sm:p-5',
                   tile.caption ? 'justify-between' : 'justify-start',
                 )}
               >
-                <Image src={tile.image!} alt={tile.alt!} fill sizes={tile.sizes} className="object-cover" />
+                <Image
+                  src={tile.image!}
+                  alt={tile.alt!}
+                  fill
+                  sizes={tile.sizes}
+                  className="object-cover transition-[scale] duration-700 ease-premium group-hover:scale-[1.04]"
+                />
                 <h3
                   className={cn(
                     'relative m-0 self-start rounded-full bg-white font-semibold',

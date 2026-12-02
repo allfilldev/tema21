@@ -7,6 +7,7 @@ export function Portfolio() {
   return (
     <section id="portofolio" aria-labelledby="portofolio-title" className="wrap section-y flex flex-col gap-8">
       <PortfolioFilter
+        animated
         items={portfolio.filter((item) => item.home)}
         heading={
           <div className="flex flex-col gap-3">

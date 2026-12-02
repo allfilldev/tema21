@@ -5,12 +5,12 @@ import { cn } from '@/lib/cn'
 export function Process() {
   return (
     <section aria-labelledby="proses-title" className="wrap flex flex-col gap-10 pb-[72px] md:pb-[104px]">
-      <SectionHeading id="proses-title" label={process.label} title={process.title} />
-      <ol className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
+      <SectionHeading reveal id="proses-title" label={process.label} title={process.title} />
+      <ol data-reveal-stagger className="m-0 grid list-none gap-6 p-0 sm:grid-cols-2 lg:grid-cols-4">
         {process.steps.map((step, i) => (
           <li
             key={step.title}
-            className={cn('flex flex-col gap-3 border-t-2 pt-5', i === 0 ? 'border-ink' : 'border-line')}
+            className={cn('flex flex-col gap-3 border-t-2 border-line pt-5', i === 0 && 'draw-line')}
           >
             <span className={cn('text-[15px] font-semibold', i === 0 ? 'text-ink' : 'text-subtle')}>
               {String(i + 1).padStart(2, '0')}

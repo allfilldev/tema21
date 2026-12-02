@@ -21,6 +21,7 @@ export function Gallery() {
   return (
     <section aria-labelledby="galeri-title" className="flex flex-col gap-10 overflow-hidden pb-[72px] md:pb-[104px]">
       <SectionHeading
+        reveal
         id="galeri-title"
         label={galleryIntro.label}
         title={galleryIntro.title}
@@ -36,7 +37,7 @@ export function Gallery() {
           </a>
         }
       />
-      <div className="flex flex-col gap-3 md:gap-4">
+      <div data-reveal="fade" className="flex flex-col gap-3 md:gap-4">
         {galleryRows.map((row, r) => (
           <div key={r} className="marquee">
             <ul className="marquee-track m-0 list-none p-0" data-reverse={r === 1}>
